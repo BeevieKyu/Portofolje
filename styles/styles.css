@@ -433,49 +433,14 @@ h2 em {
 
 .art-chitra {
   background: url("../projects/chitra/static/images/Fasade_08.jpg") center/cover;
-  color: #fff;
-  position: relative;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
-}
-
-.art-chitra::after {
-  background: rgba(0, 0, 0, 0.42);
-  content: "";
-  inset: 0;
-  position: absolute;
-}
-
-.art-chitra span {
-  position: relative;
-  z-index: 1;
 }
 
 .art-signal {
   background: url("../Images/SpanishPD.png") center center/cover no-repeat;
-  color: #fff;
-  position: relative;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 
-.art-signal::after {
-  background: rgba(0, 0, 0, 0.42);
-  content: "";
-  inset: 0;
-  position: absolute;
-}
-
-.art-signal span {
-  position: relative;
-  z-index: 1;
-}
-
-.art-form {
-  background: #da59af;
-  color: #1a1a1a;
-}
-
-.art-form b {
-  color: #1a1a1a;
+.art-hcai {
+  background: url("../Images/HCAIFront.png") center / cover no-repeat;
 }
 
 .about-section {
