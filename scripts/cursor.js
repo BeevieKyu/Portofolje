@@ -134,3 +134,59 @@ if (customCursor && window.matchMedia('(pointer: fine)').matches) {
         customCursor.classList.remove('is-clicking');
     });
 }
+// Section links (#about, /projects#chitra ...) scroll to the section without
+// putting "#about" in the address bar, so the URL stays e.g. marieakl.no.
+const scrollTargetKey = 'portfolio-scroll-target';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function pagePath(path) {
+    const clean = path.replace(/\.html$/, '').replace(/\/index$/, '/');
+    return clean === '' ? '/' : clean;
+}
+
+function scrollToSection(id, behavior) {
+    const target = document.getElementById(id);
+
+    if (target) {
+        target.scrollIntoView({ behavior, block: 'start' });
+    }
+}
+
+document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href*="#"]');
+
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+    }
+
+    const url = new URL(link.href, window.location.href);
+    const id = decodeURIComponent(url.hash.slice(1));
+
+    if (url.origin !== window.location.origin || !id) {
+        return;
+    }
+
+    event.preventDefault();
+
+    if (pagePath(url.pathname) === pagePath(window.location.pathname)) {
+        scrollToSection(id, reduceMotion ? 'auto' : 'smooth');
+    } else {
+        // Remember the section, then open the page without the #.
+        sessionStorage.setItem(scrollTargetKey, id);
+        window.location.href = url.pathname;
+    }
+});
+
+// Arriving from another page (or from an old link that still has a #).
+const arrivedWithHash = decodeURIComponent(window.location.hash.slice(1));
+const pendingTarget = sessionStorage.getItem(scrollTargetKey) || arrivedWithHash;
+
+if (pendingTarget) {
+    sessionStorage.removeItem(scrollTargetKey);
+
+    if (arrivedWithHash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    window.addEventListener('load', () => scrollToSection(pendingTarget, 'instant'));
+}
