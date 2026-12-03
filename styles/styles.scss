@@ -231,7 +231,10 @@ h2 em {
 }
 
 .mk-sprite {
-    bottom: 64%;
+    /* Hang the sprite on the terminal's top edge: her hands are 58% down
+       the image, so this lines them up with the border at any screen size. */
+    top: 0;
+    transform: translateY(-58%);
     height: auto;
     max-width: 28vw;
     pointer-events: none;
@@ -746,7 +749,10 @@ h2 em {
 }
 
 .error-sprite {
-    bottom: 64%;
+    /* Hang the sprite on the terminal's top edge: her hands are 58% down
+       the image, so this lines them up with the border at any screen size. */
+    top: 0;
+    transform: translateY(-58%);
     height: auto;
     max-width: 28vw;
     pointer-events: none;
