@@ -17,18 +17,26 @@ body {
 }
 
 .custom-cursor {
-  background: url("../Images/Cursor.png") center/contain no-repeat;
+  /* --x/--y are set from the mouse position in cursor.js.
+     The heart's tip sits 20px, 27px into the 40px image, so that point is
+     moved onto the mouse and the image rotates around it. */
+  --x: -100px;
+  --y: -100px;
+  --scale: 1;
+  background: url("../Images/Cursor.png") center / contain no-repeat;
   height: 40px;
+  left: 0;
   pointer-events: none;
   position: fixed;
-  transform: translate3d(-100px, -100px, 0) rotate(-12deg);
-  transform-origin: 6px 6px;
+  top: 0;
+  transform: translate3d(calc(var(--x) - 20px), calc(var(--y) - 27px), 0) rotate(155deg) scale(var(--scale));
+  transform-origin: 20px 27px;
   width: 40px;
   z-index: 9999;
 }
 
 .custom-cursor.is-clicking {
-  transform: translate3d(-100px, -100px, 0) rotate(-12deg) scale(0.9);
+  --scale: 0.9;
 }
 
 a,
@@ -732,4 +740,161 @@ h2 em {
   .error-terminal {
     margin-top: 60px;
   }
-}/*# sourceMappingURL=styles.css.map */
+}
+
+/* Project details page */
+.projects-intro {
+  padding: 100px 0 80px;
+}
+
+.projects-intro h1 {
+  max-width: 900px;
+}
+
+.project-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 36px;
+  font-family: "VT323", monospace;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.project-jump a {
+  color: #8d968d;
+  transition: color 0.2s ease;
+}
+
+.project-jump a:hover {
+  color: #da59af;
+}
+
+.project-detail {
+  border-top: 1px solid rgba(231, 232, 223, 0.18);
+  padding: 100px 0;
+  scroll-margin-top: 20px;
+}
+
+.project-detail-head {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  margin-bottom: 50px;
+}
+
+.project-detail-head .project-number {
+  grid-row: span 2;
+}
+
+.project-detail-head h2 {
+  font-size: clamp(2.3rem, 4.8vw, 4.9rem);
+  margin-bottom: 0;
+}
+
+.project-detail-image {
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(231, 232, 223, 0.18);
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+.project-detail-body {
+  display: grid;
+  gap: 8vw;
+  grid-template-columns: 1.4fr 1fr;
+  margin-top: 60px;
+}
+
+.project-detail-copy {
+  color: #8d968d;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 620px;
+}
+
+.project-detail-copy p {
+  margin-bottom: 24px;
+}
+
+.project-facts {
+  border-top: 1px solid rgba(231, 232, 223, 0.18);
+  display: grid;
+  font-family: "VT323", monospace;
+  align-content: start;
+  align-self: start;
+  grid-template-columns: auto 1fr;
+  margin: 0;
+}
+
+.project-facts dt,
+.project-facts dd {
+  border-bottom: 1px solid rgba(231, 232, 223, 0.18);
+  margin: 0;
+  padding: 14px 0;
+}
+
+.project-facts dt {
+  color: #da59af;
+  text-transform: uppercase;
+  padding-right: 24px;
+}
+
+.project-gallery {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 60px;
+}
+
+.project-gallery img {
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(231, 232, 223, 0.18);
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+.projects-outro {
+  align-items: center;
+  border-top: 1px solid rgba(231, 232, 223, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 90px 0;
+}
+
+.project-content .text-link {
+  display: inline-block;
+}
+
+@media (max-width: 700px) {
+  .projects-intro {
+    padding: 70px 0 60px;
+  }
+
+  .project-detail {
+    padding: 70px 0;
+  }
+
+  .project-detail-head {
+    grid-template-columns: 55px 1fr;
+    margin-bottom: 35px;
+  }
+
+  .project-detail-body {
+    display: block;
+    margin-top: 40px;
+  }
+
+  .project-facts {
+    margin-top: 20px;
+  }
+
+  .project-gallery {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+  }
+}
+/*# sourceMappingURL=styles.css.map */

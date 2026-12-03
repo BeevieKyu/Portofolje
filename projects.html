@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects by Marie Klausen: Chitra House, Spanish Poker Dice and the HCAI Lab website.">
+    <title>MK // Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="/Images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/Images/apple-touch-icon.png">
+    <script src="scripts/cursor.js" defer></script>
+</head>
+<body>
+    <div class="custom-cursor" aria-hidden="true"></div>
+    <div class="site-shell">
+        <header class="site-header">
+            <a class="logo" href="index.html" aria-label="MK home"><span>MK</span><i>_</i></a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="index.html">home</a>
+                <a href="projects.html">work</a>
+                <a href="index.html#about">about</a>
+                <a href="index.html#contact">contact</a>
+            </nav>
+            <a class="status-pill" href="index.html#contact"><span></span> available for work</a>
+        </header>
+
+        <main>
+            <section class="projects-intro" aria-labelledby="projects-title">
+                <p class="eyebrow"><span>02</span> selected output / details</p>
+                <h1 id="projects-title">The stories behind<br><em>the projects.</em></h1>
+                <nav class="project-jump" aria-label="Jump to a project">
+                    <a href="#chitra">01 Chitra House</a>
+                    <a href="#poker-dice">02 Spanish Poker Dice</a>
+                    <a href="#hcai">03 HCAI Lab</a>
+                </nav>
+            </section>
+
+            <article class="project-detail" id="chitra" aria-labelledby="chitra-title">
+                <div class="project-detail-head">
+                    <p class="project-number">01 / 03</p>
+                    <p class="project-type">Internship / 2026</p>
+                    <h2 id="chitra-title">Chitra<br><em>House</em></h2>
+                </div>
+                <img class="project-detail-image" src="Images/ChitraFasade.jpg" alt="The front of Chitra House" loading="lazy">
+                <div class="project-detail-body">
+                    <div class="project-detail-copy">
+                        <p>Chitra House is a private event venue at Fornebu, just outside Oslo, that hosts weddings, conferences, private dinners and afternoon tea.</p>
+                        <p>During my internship I rebuilt an existing website into a brand new one for the venue. The content, page structure and design were all redone. The site is in Norwegian and has pages for weddings, meetings and conferences, private events, afternoon tea, the gallery and booking.</p>
+                    </div>
+                    <dl class="project-facts">
+                        <dt>Role</dt><dd>Intern, web developer</dd>
+                        <dt>Built with</dt><dd>HTML, SCSS, Django</dd>
+                    </dl>
+                </div>
+            </article>
+
+            <article class="project-detail" id="poker-dice" aria-labelledby="poker-dice-title">
+                <div class="project-detail-head">
+                    <p class="project-number">02 / 03</p>
+                    <p class="project-type">School project / 2026</p>
+                    <h2 id="poker-dice-title">Spanish<br><em>Poker Dice</em></h2>
+                </div>
+                <img class="project-detail-image" src="Images/SpanishPD.png" alt="The Spanish Poker Dice platform" loading="lazy">
+                <div class="project-detail-body">
+                    <div class="project-detail-copy">
+                        <p>The front-end for an online platform where people can play Spanish poker dice, see what's happening on the platform and follow tournaments.</p>
+                        <p>This was an individual assignment. I built the front-end in React on top of the API I had made in an earlier assignment. The focus was on breaking the interface into reusable components, client-side routing, and handling loading and errors when fetching data from the back-end.</p>
+                    </div>
+                    <dl class="project-facts">
+                        <dt>Role</dt><dd>Solo, front-end and API</dd>
+                        <dt>Built with</dt><dd>React, React Router, Vite, Node.js</dd>
+                    </dl>
+                </div>
+            </article>
+
+            <article class="project-detail" id="hcai" aria-labelledby="hcai-title">
+                <div class="project-detail-head">
+                    <p class="project-number">03 / 03</p>
+                    <p class="project-type">School project / 2026</p>
+                    <h2 id="hcai-title">HCAI<br><em>Lab</em></h2>
+                </div>
+                <img class="project-detail-image" src="Images/HCAIFront.png" alt="The HCAI Lab website homepage" loading="lazy">
+                <div class="project-detail-body">
+                    <div class="project-detail-copy">
+                        <p>A full-stack website for the Human-Centered AI Lab at NTNU Gjøvik, made as a group project with four people.</p>
+                        <p>Visitors can rent lab equipment with real-time availability, sign up for seminars with capacity limits, and browse the lab's research projects with search and filters. Admins get their own pages to manage equipment, seminars and research. There is also a screen mode for showing the site on a display in the lab.</p>
+                    </div>
+                    <dl class="project-facts">
+                        <dt>Role</dt><dd>Group project, team of four</dd>
+                        <dt>Built with</dt><dd>React, Vite, Node.js, Express, MongoDB, Docker</dd>
+                    </dl>
+                </div>
+                <div class="project-gallery">
+                    <img src="Images/HCAIRent.png" alt="The equipment rental page" loading="lazy">
+                    <img src="Images/HCAISeminar.png" alt="The seminars page" loading="lazy">
+                    <img src="Images/HCAIResearch.png" alt="The research projects page" loading="lazy">
+                </div>
+            </article>
+
+            <section class="projects-outro">
+                <a class="button button-primary" href="index.html#work">back to the overview <span>-&gt;</span></a>
+                <a class="text-link" href="index.html#contact">or say hi <span>-&gt;</span></a>
+            </section>
+        </main>
+
+        <footer class="site-footer"><span>MK // projects</span><span>built with love</span><a href="#projects-title">back to top ^</a></footer>
+    </div>
+</body>
+</html>
