@@ -269,6 +269,29 @@ h2 em {
 .terminal-history {
     max-height: 175px;
     overflow-y: auto;
+    scrollbar-color: transparent transparent;
+    scrollbar-width: thin;
+}
+
+.terminal-history.is-scrolling {
+    scrollbar-color: darken($ink, 4%) transparent;
+}
+
+.terminal-history::-webkit-scrollbar {
+    width: 6px;
+}
+
+.terminal-history::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.terminal-history::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 3px;
+}
+
+.terminal-history.is-scrolling::-webkit-scrollbar-thumb {
+    background: darken($ink, 4%);
 }
 
 .terminal-form {
@@ -442,7 +465,7 @@ h2 em {
 }
 
 .art-chitra {
-    background: url("../projects/chitra/static/images/Fasade_08.jpg") center / cover;
+    background: url("../Images/ChitraFasade.jpg") center / cover;
 }
 
 .art-signal {

@@ -6,6 +6,35 @@ const terminalHistory = document.querySelector('#terminal-history');
 const terminalInput = document.querySelector('#terminal-input');
 let logoClicks = 0;
 
+// Visitor counter (Abacus, a free counter service). Each browser is counted once.
+const visitCounterUrl = 'https://abacus.jasoncameron.dev';
+const visitCounterKey = 'portfolio-terminal-q7x2k/visits';
+const visitedFlag = 'portfolio-visited';
+
+function loadVisitCount() {
+    let alreadyCounted = false;
+
+    try {
+        alreadyCounted = localStorage.getItem(visitedFlag) === 'yes';
+    } catch {
+        // Storage blocked (private mode etc.): just read the count.
+        alreadyCounted = true;
+    }
+
+    const action = alreadyCounted ? 'get' : 'hit';
+
+    return fetch(`${visitCounterUrl}/${action}/${visitCounterKey}`)
+        .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+        .then((data) => {
+            if (!alreadyCounted) {
+                localStorage.setItem(visitedFlag, 'yes');
+            }
+            return data.value;
+        });
+}
+
+const visitCount = loadVisitCount().catch(() => null);
+
 if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
 }
@@ -24,7 +53,7 @@ if (logo) {
 
 if (terminalForm && terminalHistory && terminalInput) {
     const commands = {
-        help: 'commands: whoami, current_focus, skills, work, contact, clear',
+        help: 'commands: whoami, current_focus, skills, work, contact, visits, clear',
         whoami: 'i know who i am, do you know who you are?',
         current_focus: 'working on my bachelor :O',
         skills: 'HTML, CSS, JavaScript, React, Bash, SQL, PHP, Python, Node.js',
@@ -54,6 +83,18 @@ if (terminalForm && terminalHistory && terminalInput) {
 
         if (command === 'clear') {
             terminalHistory.replaceChildren();
+        } else if (command === 'visits') {
+            const output = document.createElement('p');
+            output.className = 'console-output';
+            output.textContent = 'counting...';
+            terminalHistory.append(output);
+
+            visitCount.then((count) => {
+                output.textContent = count === null
+                    ? 'the visitor counter is taking a nap, try again later'
+                    : `${count} ${count === 1 ? 'person has' : 'people have'} visited this site`;
+                terminalHistory.scrollTop = terminalHistory.scrollHeight;
+            });
         } else {
             const output = document.createElement('p');
             output.className = 'console-output';
@@ -65,6 +106,18 @@ if (terminalForm && terminalHistory && terminalInput) {
         terminalInput.focus();
         terminalHistory.scrollTop = terminalHistory.scrollHeight;
     });
+}
+
+if (terminalHistory) {
+    let scrollTimer;
+
+    terminalHistory.addEventListener('scroll', () => {
+        terminalHistory.classList.add('is-scrolling');
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+            terminalHistory.classList.remove('is-scrolling');
+        }, 800);
+    }, { passive: true });
 }
 
 if (customCursor && window.matchMedia('(pointer: fine)').matches) {
