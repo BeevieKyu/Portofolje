@@ -748,6 +748,31 @@ h2 em {
     padding: 28px 25px;
 }
 
+.pong {
+    aspect-ratio: 16 / 9;
+    border: 1px solid $line;
+    display: block;
+    image-rendering: pixelated;
+    margin: 8px 0 4px;
+    touch-action: none;
+    width: 100%;
+}
+
+.pong:focus-visible {
+    outline: 2px solid $acid;
+    outline-offset: 3px;
+}
+
+.pong-hint {
+    color: $muted;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: .85rem;
+    gap: 4px 16px;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
 .error-sprite {
     /* Hang the sprite on the terminal's top edge: her hands are 58% down
        the image, so this lines them up with the border at any screen size. */

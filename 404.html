@@ -12,6 +12,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/Images/favicon-32.png">
     <link rel="apple-touch-icon" href="/Images/apple-touch-icon.png">
     <script src="scripts/cursor.js" defer></script>
+    <script src="scripts/pong.js" defer></script>
 </head>
 <body>
     <div class="custom-cursor" aria-hidden="true"></div>
@@ -36,6 +37,11 @@
                 <div class="error-terminal-body">
                     <p><span class="prompt">$</span> locate page</p>
                     <p class="console-output">page not found</p>
+                    <p><span class="prompt">$</span> play pong</p>
+                    <canvas class="pong" id="pong" width="480" height="270" tabindex="0"
+                        aria-label="Pong game. Click or press space to play. Move your paddle with the mouse, or with the arrow keys or W and S.">
+                    </canvas>
+                    <p class="pong-hint"><span id="pong-status" aria-live="polite">you 0 - 0 cpu</span><span>mouse, arrows or W/S // first to 5</span></p>
                     <p><span class="prompt">$</span> suggest_next_step</p>
                     <p class="console-output">hire me :)</p>
                 </div>
