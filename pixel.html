@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A small pixel art editor by Marie Klausen. Draw something tiny and download it as a PNG.">
+    <title>MK // Pixel editor</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="marieakl.no">
+    <meta property="og:title" content="marieakl.no // pixel editor">
+    <meta property="og:url" content="https://marieakl.no/pixel">
+    <meta property="og:image" content="https://marieakl.no/Images/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The front page of marieakl.no">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="marieakl.no // pixel editor">
+    <meta name="twitter:image" content="https://marieakl.no/Images/preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="/Images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/Images/apple-touch-icon.png">
+    <script src="scripts/cursor.js" defer></script>
+    <script src="scripts/pixel.js" defer></script>
+</head>
+<body>
+    <div class="custom-cursor" aria-hidden="true"></div>
+    <div class="site-shell">
+        <header class="site-header">
+            <a class="logo" href="/" aria-label="MK home"><span>MK</span><i>_</i></a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="/">home</a>
+                <a href="/projects">work</a>
+                <a href="/#about">about</a>
+                <a href="/#contact">contact</a>
+            </nav>
+            <a class="status-pill" href="/#contact"><span></span> available for work</a>
+        </header>
+
+        <main>
+            <section class="projects-intro pixel-intro" aria-labelledby="pixel-title">
+                <p class="eyebrow"><span>04</span> side project / pixel editor</p>
+                <h1 id="pixel-title">Draw something<br><em>tiny.</em></h1>
+                <p class="hero-intro">A little pixel art editor. Your drawing is saved in this browser, and you can download it as a PNG.</p>
+            </section>
+
+            <section class="pixel-app" aria-label="Pixel art editor">
+                <div class="console-top"><span>~/pixel/drawing.png</span><span class="console-dots">_ [] x</span></div>
+
+                <div class="pixel-workspace">
+                    <div class="pixel-panel">
+                        <p class="pixel-label" id="tools-label">tools</p>
+                        <div class="pixel-tools" role="group" aria-labelledby="tools-label">
+                            <button class="pixel-tool" type="button" data-tool="pencil" aria-pressed="true">pencil <kbd>B</kbd></button>
+                            <button class="pixel-tool" type="button" data-tool="eraser" aria-pressed="false">eraser <kbd>E</kbd></button>
+                            <button class="pixel-tool" type="button" data-tool="fill" aria-pressed="false">fill <kbd>F</kbd></button>
+                            <button class="pixel-tool" type="button" data-tool="picker" aria-pressed="false">pick colour <kbd>I</kbd></button>
+                        </div>
+
+                        <p class="pixel-label" id="options-label">options</p>
+                        <div class="pixel-tools" role="group" aria-labelledby="options-label">
+                            <button class="pixel-tool" type="button" id="mirror-toggle" aria-pressed="false">mirror <kbd>M</kbd></button>
+                            <button class="pixel-tool" type="button" id="grid-toggle" aria-pressed="true">grid <kbd>G</kbd></button>
+                        </div>
+                    </div>
+
+                    <div class="pixel-stage">
+                        <canvas class="pixel-canvas" id="pixel-canvas" width="512" height="512" tabindex="0"
+                            aria-label="Drawing canvas. Draw with the mouse or a finger. With the keyboard, move with the arrow keys and press space to use the current tool."
+                            aria-describedby="pixel-status"></canvas>
+                    </div>
+
+                    <div class="pixel-panel">
+                        <p class="pixel-label" id="palette-label">palette</p>
+                        <div class="pixel-palette" id="pixel-palette" role="group" aria-labelledby="palette-label"></div>
+                        <label class="pixel-custom">
+                            <input type="color" id="pixel-color" value="#da59af">
+                            <span>custom colour</span>
+                        </label>
+
+                        <p class="pixel-label">canvas</p>
+                        <div class="pixel-tools pixel-tools-row" role="group" aria-label="Canvas size">
+                            <button class="pixel-tool" type="button" data-size="16" aria-pressed="true">16x16</button>
+                            <button class="pixel-tool" type="button" data-size="32" aria-pressed="false">32x32</button>
+                        </div>
+                        <div class="pixel-tools pixel-tools-row">
+                            <button class="pixel-tool" type="button" id="undo-button" aria-keyshortcuts="Control+Z Meta+Z">undo</button>
+                            <button class="pixel-tool" type="button" id="redo-button" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z">redo</button>
+                        </div>
+                        <div class="pixel-tools">
+                            <button class="pixel-tool" type="button" id="clear-button">clear</button>
+                            <button class="button button-primary pixel-export" type="button" id="export-button">download png <span>-&gt;</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="pixel-status" id="pixel-status"></p>
+            </section>
+        </main>
+
+        <footer class="site-footer"><span>MK // pixel</span><span>built with love</span><a href="/projects">back to projects ^</a></footer>
+    </div>
+</body>
+</html>

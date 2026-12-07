@@ -802,6 +802,194 @@ h2 em {
         margin-top: 60px;
     }
 }
+// Pixel editor page
+.custom-cursor.is-hidden {
+    opacity: 0;
+}
+
+.pixel-intro {
+    padding-bottom: 60px;
+}
+
+.pixel-app {
+    border: 1px solid $line;
+    margin-bottom: 120px;
+}
+
+.pixel-workspace {
+    align-items: start;
+    display: grid;
+    gap: 32px;
+    grid-template-columns: 190px minmax(0, 1fr) 230px;
+    padding: 28px 25px;
+}
+
+.pixel-stage {
+    display: flex;
+    justify-content: center;
+}
+
+.pixel-canvas {
+    aspect-ratio: 1;
+    border: 1px solid $line;
+    cursor: crosshair;
+    display: block;
+    image-rendering: pixelated;
+    max-width: 560px;
+    touch-action: none;
+    width: 100%;
+}
+
+.pixel-canvas:focus-visible,
+.pixel-tool:focus-visible,
+.pixel-swatch:focus-visible,
+.pixel-custom input:focus-visible {
+    outline: 2px solid $acid;
+    outline-offset: 3px;
+}
+
+.pixel-label {
+    color: $muted;
+    font-size: .85rem;
+    letter-spacing: .08em;
+    margin: 0 0 10px;
+    text-transform: uppercase;
+}
+
+.pixel-tools + .pixel-label,
+.pixel-custom + .pixel-label {
+    margin-top: 28px;
+}
+
+.pixel-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pixel-tools + .pixel-tools {
+    margin-top: 6px;
+}
+
+.pixel-tools-row {
+    flex-direction: row;
+}
+
+.pixel-tools-row .pixel-tool {
+    flex: 1;
+    justify-content: center;
+}
+
+.pixel-tool {
+    align-items: center;
+    background: transparent;
+    border: 1px solid $line;
+    color: $paper;
+    display: flex;
+    font: inherit;
+    font-size: 1.05rem;
+    justify-content: space-between;
+    padding: 6px 12px;
+    text-align: left;
+    transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+
+.pixel-tool:hover {
+    border-color: $acid;
+}
+
+.pixel-tool[aria-pressed="true"] {
+    background: $acid;
+    border-color: $acid;
+    color: $ink;
+}
+
+.pixel-tool:disabled {
+    border-color: $line;
+    opacity: .4;
+}
+
+.pixel-tool kbd {
+    color: $muted;
+    font: inherit;
+}
+
+.pixel-tool[aria-pressed="true"] kbd {
+    color: $ink;
+}
+
+.pixel-palette {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.pixel-swatch {
+    aspect-ratio: 1;
+    background: var(--swatch);
+    border: 1px solid $line;
+    padding: 0;
+}
+
+.pixel-swatch[aria-pressed="true"] {
+    outline: 2px solid $paper;
+    outline-offset: 2px;
+}
+
+.pixel-custom {
+    align-items: center;
+    color: $muted;
+    display: flex;
+    font-size: 1rem;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.pixel-custom input {
+    background: transparent;
+    border: 1px solid $line;
+    height: 32px;
+    padding: 2px;
+    width: 44px;
+}
+
+.pixel-export {
+    background: transparent;
+    color: $paper;
+    justify-content: space-between;
+}
+
+.pixel-status {
+    border-top: 1px solid $line;
+    color: $muted;
+    font-size: .95rem;
+    margin: 0;
+    padding: 13px 17px;
+}
+
+@media (max-width: 900px) {
+    .pixel-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pixel-stage {
+        order: -1;
+    }
+
+    .pixel-panel .pixel-tools:not(.pixel-tools-row) {
+        flex-flow: row wrap;
+    }
+
+    .pixel-panel .pixel-tools:not(.pixel-tools-row) .pixel-tool {
+        flex: 1 1 auto;
+        gap: 10px;
+    }
+
+    .pixel-palette {
+        grid-template-columns: repeat(9, 1fr);
+    }
+}
+
 // Project details page
 .projects-intro {
     padding: 100px 0 80px;
