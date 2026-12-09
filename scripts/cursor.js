@@ -45,7 +45,7 @@ if (logo) {
         logoClicks += 1;
 
         if (logoClicks === 5) {
-            window.alert('yippi you found the easter egg, now you must hire me.');
+            window.alert('yippee, you found the easter egg, now you must hire me.');
             logoClicks = 0;
         }
     });
@@ -57,11 +57,11 @@ if (terminalForm && terminalHistory && terminalInput) {
         whoami: 'i know who i am, do you know who you are?',
         current_focus: 'working on my bachelor :O',
         skills: 'HTML, CSS, JavaScript, React, Bash, SQL, PHP, Python, Node.js',
-        work: 'scroll down, you wont be disappointed',
+        work: "scroll down, you won't be disappointed",
         contact: 'Marie.a.klausen@gmail.com',
         hire: 'that was a legally binding contract, you have to hire me now',
         hireme: 'that was a legally binding contract, you have to hire me now',
-        hiering: 'that was a legally binding contract, you have to hire me now',
+        hiring: 'that was a legally binding contract, you have to hire me now',
         ansett: 'that was a legally binding contract, you have to hire me now',
         hello: 'hello, nice to meet you!'
     };

@@ -1,5 +1,5 @@
 // Pixel art editor for /pixel.
-// The drawing is a flat array of size * size cells, each a colour string or null (see-through).
+// The drawing is a flat array of size * size cells, each a color string or null (see-through).
 const pixelCanvas = document.querySelector('#pixel-canvas');
 
 if (pixelCanvas) {
@@ -233,7 +233,7 @@ if (pixelCanvas) {
         if (!el.status) return;
         const pad = (n) => String(n).padStart(2, '0');
         const position = hover ? `x ${pad(hover.x)} y ${pad(hover.y)}` : 'x -- y --';
-        el.status.textContent = `${position} // ${size}x${size} // ${tool === 'picker' ? 'pick colour' : tool}${mirror ? ' // mirror on' : ''}`;
+        el.status.textContent = `${position} // ${size}x${size} // ${tool === 'picker' ? 'pick color' : tool}${mirror ? ' // mirror on' : ''}`;
     }
 
     // ---------- controls ----------
